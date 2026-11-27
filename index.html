@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SiteSupply Restock Run Planner</title>
+  <meta name="description" content="Plan first-aid and medical supply restock runs across Florida construction job sites, with live heat checks and a prioritized truck run builder." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">+</span>
+        SiteSupply Restock Run Planner
+      </div>
+      <button id="themeToggle" class="btn btn-ghost" type="button" aria-label="Toggle dark mode">🌙 Dark</button>
+    </div>
+  </header>
+
+  <section class="hero" id="hero">
+    <div class="hero-inner">
+      <h1>Know what to load before the truck leaves the yard.</h1>
+      <p>
+        SiteSupply tracks first-aid and medical supply par levels across your Florida job sites,
+        checks today's heat risk, scores each site's restock priority, and builds a two-stop
+        truck run with a ready-to-print pick list. All data on this page is simulated for a
+        class project.
+      </p>
+      <button id="startPlanningBtn" class="btn btn-primary" type="button">Start planning</button>
+    </div>
+  </section>
+
+  <main id="app">
+
+    <section id="rankingSection" class="panel" aria-labelledby="rankingHeading">
+      <h2 id="rankingHeading">Site priority ranking</h2>
+      <p class="muted">
+        Priority score = (Critical items &times; 3) + (Low items &times; 1) + (Heat advisory ? 4 : 0) + (AED pads below par ? 5 : 0).
+        Higher score means the site needs a truck sooner.
+      </p>
+      <ol id="rankingList" class="ranking-list" aria-live="polite"></ol>
+    </section>
+
+    <section id="sitesSection" class="panel" aria-labelledby="sitesHeading">
+      <div class="panel-header">
+        <h2 id="sitesHeading">Job site inventory</h2>
+        <button id="resetDataBtn" class="btn btn-secondary no-print" type="button">Reset to sample data</button>
+      </div>
+      <p class="muted">
+        Par level is the target stock for each site's crew size. Update "On hand" for any item —
+        your counts are saved automatically in this browser.
+      </p>
+      <div id="siteCards" class="site-cards"></div>
+    </section>
+
+    <section id="runsSection" class="panel" aria-labelledby="runsHeading">
+      <h2 id="runsHeading">Truck run builder</h2>
+      <p class="muted">
+        The truck makes two stops per run. The two highest-priority sites are grouped into Run 1;
+        the remaining site becomes Run 2.
+      </p>
+      <div id="truckRuns" class="truck-runs"></div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>Built by Jasmine Santos for ISM 4421 Midterm &mdash; simulated data only</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
